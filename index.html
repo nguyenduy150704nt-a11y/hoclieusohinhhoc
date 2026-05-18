@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Liệu Số – Hình Học Giải Tích Không Gian</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --navy: #0a0f2e;
+    --deep: #0d1442;
+    --blue: #1a237e;
+    --accent: #e8c84a;
+    --gold: #f4d060;
+    --soft: #c9d3f5;
+    --muted: #8892c8;
+    --text: #e8ecff;
+    --white: #ffffff;
+    --red: #e84444;
+    --green: #4caf8a;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(200,210,255,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background stars */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 20% 20%, rgba(26,35,126,0.4) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 80% 80%, rgba(13,20,66,0.6) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(10,15,46,1) 0%, rgba(10,15,46,0) 100%);
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .logo-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 0 30px rgba(232,200,74,0.4);
+  }
+
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .site-subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+
+  .author-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(232,200,74,0.1);
+    border: 1px solid rgba(232,200,74,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+
+  .author-badge::before {
+    content: '✦';
+    font-size: 0.7rem;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,15,46,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--soft); border-color: rgba(200,210,255,0.3); }
+
+  .tab-btn.active {
+    background: rgba(255,255,255,0.06);
+    color: var(--gold);
+    border-color: var(--gold);
+    border-bottom-color: rgba(10,15,46,0.95);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    position: relative;
+    z-index: 5;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.6rem;
+    font-style: italic;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  /* FORMULA DISPLAY */
+  .formula-box {
+    background: rgba(232,200,74,0.06);
+    border: 1px solid rgba(232,200,74,0.25);
+    border-radius: 12px;
+    padding: 1.4rem 1.8rem;
+    text-align: center;
+    margin: 1rem 0;
+    font-size: 1.05rem;
+  }
+
+  /* INPUT GRID */
+  .input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .input-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .input-group input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 0.55rem 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(232,200,74,0.15);
+  }
+
+  /* BUTTON */
+  .calc-btn {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 2rem;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 0.5rem;
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,200,74,0.35);
+  }
+
+  .calc-btn:active { transform: translateY(0); }
+
+  /* RESULT */
+  .result-box {
+    background: rgba(76,175,138,0.08);
+    border: 1px solid rgba(76,175,138,0.3);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin-top: 1rem;
+    display: none;
+  }
+
+  .result-box.show { display: block; animation: fadeUp 0.3s ease; }
+
+  .result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    margin-bottom: 0.6rem;
+  }
+
+  .result-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .result-steps {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(76,175,138,0.2);
+    font-size: 0.88rem;
+    color: var(--soft);
+    line-height: 1.7;
+  }
+
+  /* 3D CANVAS */
+  .canvas-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--deep);
+    margin: 1rem 0;
+    position: relative;
+  }
+
+  .canvas-wrapper canvas {
+    display: block;
+    width: 100% !important;
+    height: 260px !important;
+  }
+
+  .canvas-label {
+    position: absolute;
+    bottom: 8px; right: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ERROR */
+  .error-box {
+    background: rgba(232,68,68,0.08);
+    border: 1px solid rgba(232,68,68,0.3);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    color: #f87878;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    display: none;
+  }
+
+  .error-box.show { display: block; }
+
+  /* LINE DEFINITIONS */
+  .line-def {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  @media (max-width: 600px) {
+    .line-def { grid-template-columns: 1fr; }
+    .tabs { flex-wrap: wrap; }
+    .tab-btn { flex: 1; min-width: 120px; border-radius: 8px; }
+  }
+
+  .def-card {
+    background: rgba(26,35,126,0.3);
+    border: 1px solid rgba(100,120,200,0.25);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+
+  .def-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--soft);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  .def-eq {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.9;
+  }
+
+  /* STEP SEQUENCE */
+  .step-seq {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), rgba(26,35,126,0.5));
+    border: 1px solid rgba(100,120,200,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--soft);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .step-content {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--soft);
+    line-height: 1.7;
+    padding-top: 0.1rem;
+  }
+
+  /* Vector labels */
+  .vec-red { color: var(--red); font-weight: 600; }
+  .vec-blue { color: #64b5f6; font-weight: 600; }
+  .vec-green { color: var(--green); font-weight: 600; }
+
+  /* MathJax override for dark bg */
+  mjx-container { color: var(--text) !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-row">
+    <div class="logo-icon">📐</div>
+    <div>
+      <div class="site-title">Học Liệu Số – Hình Học Không Gian</div>
+      <div class="site-subtitle">Góc giữa đường thẳng, đường thẳng &amp; mặt phẳng trong không gian Oxyz</div>
+    </div>
+  </div>
+  <div class="author-badge">Tác giả: Nguyễn Phạm Thế Duy</div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab(0)">Phần 1 — Góc 2 đường thẳng</button>
+  <button class="tab-btn" onclick="switchTab(1)">Phần 2 — Góc đường thẳng &amp; MP</button>
+  <button class="tab-btn" onclick="switchTab(2)">Phần 3 — Góc 2 mặt phẳng</button>
+</div>
+
+<!-- ============ PHẦN 1 ============ -->
+<section class="section active" id="sec0">
+  <div class="section-header">
+    <span class="section-tag">Phần 1</span>
+    <h2 class="section-title">Góc giữa hai đường thẳng trong không gian</h2>
+    <p class="section-desc">Nhập hệ số của hai đường thẳng, quan sát mô hình 3D và tính góc tạo thành</p>
+  </div>
+
+  <!-- Định nghĩa đường thẳng -->
+  <div class="card">
+    <div class="card-label">Dạng tham số của hai đường thẳng</div>
+    <div class="line-def">
+      <div class="def-card">
+        <div class="def-title">Đường thẳng Δ₁</div>
+        <div class="def-eq">
+          \(\Delta_1:\) \(\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}\)
+        </div>
+        <div style="margin-top:0.7rem; font-size:0.8rem; color:var(--muted);">
+          VTCP: <span class="vec-red">\(\vec{u_1} = (a,\, b,\, c)\)</span>
+        </div>
+      </div>
+      <div class="def-card">
+        <div class="def-title">Đường thẳng Δ₂</div>
+        <div class="def-eq">
+          \(\Delta_2:\) \(\begin{cases} x = x_1 + a't \\ y = y_1 + b't \\ z = z_1 + c't \end{cases}\)
+        </div>
+        <div style="margin-top:0.7rem; font-size:0.8rem; color:var(--muted);">
+          VTCP: <span class="vec-blue">\(\vec{u_2} = (a',\, b',\, c')\)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nhập hệ số -->
+  <div class="card">
+    <div class="card-label">Nhập hệ số vectơ chỉ phương</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-red">Đường thẳng Δ₁</span> — VTCP \(\vec{u_1}=(a,b,c)\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>a</label><input type="number" id="p1_a" value="1" step="any"></div>
+          <div class="input-group"><label>b</label><input type="number" id="p1_b" value="2" step="any"></div>
+          <div class="input-group"><label>c</label><input type="number" id="p1_c" value="3" step="any"></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-blue">Đường thẳng Δ₂</span> — VTCP \(\vec{u_2}=(a',b',c')\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>a'</label><input type="number" id="p1_a2" value="2" step="any"></div>
+          <div class="input-group"><label>b'</label><input type="number" id="p1_b2" value="-1" step="any"></div>
+          <div class="input-group"><label>c'</label><input type="number" id="p1_c2" value="1" step="any"></div>
+        </div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcPart1()">▶ Tính góc</button>
+    <div class="error-box" id="p1_err"></div>
+  </div>
+
+  <!-- Canvas 3D -->
+  <div class="canvas-wrapper" id="canvas1-wrap">
+    <canvas id="canvas1"></canvas>
+    <span class="canvas-label">Kéo để xoay • Cuộn để zoom</span>
+  </div>
+
+  <!-- Công thức -->
+  <div class="card">
+    <div class="card-label">Công thức tính góc</div>
+    <div class="formula-box">
+      \[\cos\varphi = \frac{|\vec{u_1} \cdot \vec{u_2}|}{|\vec{u_1}|\,|\vec{u_2}|} = \frac{|aa' + bb' + cc'|}{\sqrt{a^2+b^2+c^2}\cdot\sqrt{a'^2+b'^2+c'^2}}\]
+    </div>
+    <div class="step-seq">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">Xác định vectơ chỉ phương <span class="vec-red">\(\vec{u_1}=(a,b,c)\)</span> và <span class="vec-blue">\(\vec{u_2}=(a',b',c')\)</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">Tính tích vô hướng: \(\vec{u_1}\cdot\vec{u_2} = aa' + bb' + cc'\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">Tính độ dài: \(|\vec{u_1}| = \sqrt{a^2+b^2+c^2}\), \(|\vec{u_2}| = \sqrt{a'^2+b'^2+c'^2}\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">Góc giữa hai đường thẳng: \(\varphi = \arccos\!\left(\dfrac{|\vec{u_1}\cdot\vec{u_2}|}{|\vec{u_1}||\vec{u_2}|}\right)\), với \(0° \le \varphi \le 90°\)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kết quả -->
+  <div class="result-box" id="p1_result">
+    <div class="result-label">✓ Kết quả</div>
+    <div class="result-value" id="p1_angle">—</div>
+    <div class="result-steps" id="p1_steps"></div>
+  </div>
+</section>
+
+<!-- ============ PHẦN 2 ============ -->
+<section class="section" id="sec1">
+  <div class="section-header">
+    <span class="section-tag">Phần 2</span>
+    <h2 class="section-title">Góc giữa đường thẳng và mặt phẳng</h2>
+    <p class="section-desc">Nhập hệ số của đường thẳng và mặt phẳng, tính góc tạo thành (góc nhọn)</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Dạng phương trình</div>
+    <div class="line-def">
+      <div class="def-card">
+        <div class="def-title">Đường thẳng Δ</div>
+        <div class="def-eq">
+          \(\Delta:\) \(\begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases}\)
+        </div>
+        <div style="margin-top:0.7rem;font-size:0.8rem;color:var(--muted);">
+          VTCP: <span class="vec-red">\(\vec{u} = (a,\, b,\, c)\)</span>
+        </div>
+      </div>
+      <div class="def-card">
+        <div class="def-title">Mặt phẳng (P)</div>
+        <div class="def-eq" style="line-height:3.5;">\((P): Ax + By + Cz + D = 0\)</div>
+        <div style="margin-top:0.7rem;font-size:0.8rem;color:var(--muted);">
+          VTPT: <span class="vec-blue">\(\vec{n} = (A,\, B,\, C)\)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Nhập hệ số</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-red">Đường thẳng Δ</span> — VTCP \(\vec{u}=(a,b,c)\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>a</label><input type="number" id="p2_a" value="1" step="any"></div>
+          <div class="input-group"><label>b</label><input type="number" id="p2_b" value="2" step="any"></div>
+          <div class="input-group"><label>c</label><input type="number" id="p2_c" value="-1" step="any"></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-blue">Mặt phẳng (P)</span> — VTPT \(\vec{n}=(A,B,C)\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>A</label><input type="number" id="p2_A" value="2" step="any"></div>
+          <div class="input-group"><label>B</label><input type="number" id="p2_B" value="-1" step="any"></div>
+          <div class="input-group"><label>C</label><input type="number" id="p2_C" value="3" step="any"></div>
+        </div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcPart2()">▶ Tính góc</button>
+    <div class="error-box" id="p2_err"></div>
+  </div>
+
+  <!-- Canvas 3D -->
+  <div class="canvas-wrapper">
+    <canvas id="canvas2"></canvas>
+    <span class="canvas-label">Kéo để xoay • Cuộn để zoom</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Công thức tính góc</div>
+    <div class="formula-box">
+      \[\sin\varphi = \frac{|\vec{u} \cdot \vec{n}|}{|\vec{u}|\,|\vec{n}|} = \frac{|aA + bB + cC|}{\sqrt{a^2+b^2+c^2}\cdot\sqrt{A^2+B^2+C^2}}\]
+    </div>
+    <div style="font-size:0.82rem; color:var(--muted); margin-top:0.5rem; font-style:italic; text-align:center;">
+      Lưu ý: góc giữa đường thẳng và mặt phẳng là góc <strong style="color:var(--soft);">bù</strong> với góc giữa VTCP và VTPT, nên dùng sin thay vì cos.
+    </div>
+    <div class="step-seq" style="margin-top:1.2rem;">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">Xác định VTCP <span class="vec-red">\(\vec{u}=(a,b,c)\)</span> và VTPT <span class="vec-blue">\(\vec{n}=(A,B,C)\)</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">Tính \(\vec{u}\cdot\vec{n} = aA + bB + cC\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">Tính \(|\vec{u}|\) và \(|\vec{n}|\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">Góc: \(\varphi = \arcsin\!\left(\dfrac{|\vec{u}\cdot\vec{n}|}{|\vec{u}||\vec{n}|}\right)\), với \(0° \le \varphi \le 90°\)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-box" id="p2_result">
+    <div class="result-label">✓ Kết quả</div>
+    <div class="result-value" id="p2_angle">—</div>
+    <div class="result-steps" id="p2_steps"></div>
+  </div>
+</section>
+
+<!-- ============ PHẦN 3 ============ -->
+<section class="section" id="sec2">
+  <div class="section-header">
+    <span class="section-tag">Phần 3</span>
+    <h2 class="section-title">Góc giữa hai mặt phẳng</h2>
+    <p class="section-desc">Nhập hệ số của hai mặt phẳng, quan sát mô hình và tính góc nhị diện</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Dạng phương trình</div>
+    <div class="line-def">
+      <div class="def-card">
+        <div class="def-title">Mặt phẳng (P)</div>
+        <div class="def-eq" style="line-height:3.5;">\((P): Ax + By + Cz + D = 0\)</div>
+        <div style="margin-top:0.7rem;font-size:0.8rem;color:var(--muted);">
+          VTPT: <span class="vec-red">\(\vec{n_1} = (A,\, B,\, C)\)</span>
+        </div>
+      </div>
+      <div class="def-card">
+        <div class="def-title">Mặt phẳng (Q)</div>
+        <div class="def-eq" style="line-height:3.5;">\((Q): A'x + B'y + C'z + D' = 0\)</div>
+        <div style="margin-top:0.7rem;font-size:0.8rem;color:var(--muted);">
+          VTPT: <span class="vec-blue">\(\vec{n_2} = (A',\, B',\, C')\)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Nhập hệ số</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;">
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-red">Mặt phẳng (P)</span> — VTPT \(\vec{n_1}=(A,B,C)\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>A</label><input type="number" id="p3_A" value="1" step="any"></div>
+          <div class="input-group"><label>B</label><input type="number" id="p3_B" value="2" step="any"></div>
+          <div class="input-group"><label>C</label><input type="number" id="p3_C" value="3" step="any"></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.82rem;color:var(--soft);margin-bottom:0.6rem;">
+          <span class="vec-blue">Mặt phẳng (Q)</span> — VTPT \(\vec{n_2}=(A',B',C')\)
+        </div>
+        <div class="input-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="input-group"><label>A'</label><input type="number" id="p3_A2" value="2" step="any"></div>
+          <div class="input-group"><label>B'</label><input type="number" id="p3_B2" value="-1" step="any"></div>
+          <div class="input-group"><label>C'</label><input type="number" id="p3_C2" value="1" step="any"></div>
+        </div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcPart3()">▶ Tính góc</button>
+    <div class="error-box" id="p3_err"></div>
+  </div>
+
+  <!-- Canvas 3D -->
+  <div class="canvas-wrapper">
+    <canvas id="canvas3"></canvas>
+    <span class="canvas-label">Kéo để xoay • Cuộn để zoom</span>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Công thức tính góc</div>
+    <div class="formula-box">
+      \[\cos\varphi = \frac{|\vec{n_1} \cdot \vec{n_2}|}{|\vec{n_1}|\,|\vec{n_2}|} = \frac{|AA' + BB' + CC'|}{\sqrt{A^2+B^2+C^2}\cdot\sqrt{A'^2+B'^2+C'^2}}\]
+    </div>
+    <div class="step-seq" style="margin-top:1rem;">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">Xác định VTPT <span class="vec-red">\(\vec{n_1}=(A,B,C)\)</span> và <span class="vec-blue">\(\vec{n_2}=(A',B',C')\)</span></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">Tính tích vô hướng \(\vec{n_1}\cdot\vec{n_2} = AA' + BB' + CC'\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">Tính \(|\vec{n_1}|\) và \(|\vec{n_2}|\)</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">Góc nhị diện: \(\varphi = \arccos\!\left(\dfrac{|\vec{n_1}\cdot\vec{n_2}|}{|\vec{n_1}||\vec{n_2}|}\right)\), với \(0° \le \varphi \le 90°\)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-box" id="p3_result">
+    <div class="result-label">✓ Kết quả</div>
+    <div class="result-value" id="p3_angle">—</div>
+    <div class="result-steps" id="p3_steps"></div>
+  </div>
+</section>
+
+<script>
+/* ===== TAB SWITCHING ===== */
+function switchTab(idx) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  // Trigger MathJax re-render
+  if (window.MathJax) MathJax.typeset();
+}
+
+/* ===== HELPERS ===== */
+function v(id){ return parseFloat(document.getElementById(id).value); }
+function mag(a,b,c){ return Math.sqrt(a*a+b*b+c*c); }
+function dot(a,b,c,d,e,f){ return a*d+b*e+c*f; }
+function toDeg(r){ return r*180/Math.PI; }
+
+function showError(id, msg){
+  const el = document.getElementById(id);
+  el.textContent = msg; el.classList.add('show');
+}
+function clearError(id){ document.getElementById(id).classList.remove('show'); }
+
+function fmt(n){ return n.toFixed(6); }
+
+/* ===== PART 1: Line–Line ===== */
+function calcPart1(){
+  clearError('p1_err');
+  const a=v('p1_a'), b=v('p1_b'), c=v('p1_c');
+  const a2=v('p1_a2'), b2=v('p1_b2'), c2=v('p1_c2');
+  const m1=mag(a,b,c), m2=mag(a2,b2,c2);
+  if(m1===0||m2===0){ showError('p1_err','Vectơ chỉ phương không được bằng (0,0,0)'); return; }
+  const dp = dot(a,b,c,a2,b2,c2);
+  const cosVal = Math.abs(dp)/(m1*m2);
+  const clamped = Math.min(1, cosVal);
+  const angle = toDeg(Math.acos(clamped));
+  const res = document.getElementById('p1_result');
+  document.getElementById('p1_angle').textContent = `φ ≈ ${angle.toFixed(4)}°`;
+  document.getElementById('p1_steps').innerHTML =
+    `<strong>Bước 2 – Tích vô hướng:</strong><br>
+     <span style="font-family:monospace">\u20D7u₁·\u20D7u₂ = (${a})(${a2}) + (${b})(${b2}) + (${c})(${c2}) = ${fmt(dp)}</span><br><br>
+     <strong>Bước 3 – Độ dài:</strong><br>
+     |u₁| = √(${a}²+${b}²+${c}²) = ${fmt(m1)}<br>
+     |u₂| = √(${a2}²+${b2}²+${c2}²) = ${fmt(m2)}<br><br>
+     <strong>Bước 4 – Kết quả:</strong><br>
+     cos φ = |${fmt(dp)}| / (${fmt(m1)} × ${fmt(m2)}) = ${fmt(clamped)}<br>
+     <strong>φ = arccos(${fmt(clamped)}) ≈ ${angle.toFixed(4)}°</strong>`;
+  res.classList.add('show');
+  drawLines(a,b,c,a2,b2,c2);
+}
+
+/* ===== PART 2: Line–Plane ===== */
+function calcPart2(){
+  clearError('p2_err');
+  const a=v('p2_a'), b=v('p2_b'), c=v('p2_c');
+  const A=v('p2_A'), B=v('p2_B'), C=v('p2_C');
+  const mu=mag(a,b,c), mn=mag(A,B,C);
+  if(mu===0||mn===0){ showError('p2_err','Vectơ không được bằng (0,0,0)'); return; }
+  const dp = dot(a,b,c,A,B,C);
+  const sinVal = Math.abs(dp)/(mu*mn);
+  const clamped = Math.min(1, sinVal);
+  const angle = toDeg(Math.asin(clamped));
+  const res = document.getElementById('p2_result');
+  document.getElementById('p2_angle').textContent = `φ ≈ ${angle.toFixed(4)}°`;
+  document.getElementById('p2_steps').innerHTML =
+    `<strong>Bước 2 – Tích vô hướng:</strong><br>
+     u·n = (${a})(${A}) + (${b})(${B}) + (${c})(${C}) = ${fmt(dp)}<br><br>
+     <strong>Bước 3 – Độ dài:</strong><br>
+     |u| = ${fmt(mu)}, |n| = ${fmt(mn)}<br><br>
+     <strong>Bước 4 – Kết quả:</strong><br>
+     sin φ = |${fmt(dp)}| / (${fmt(mu)} × ${fmt(mn)}) = ${fmt(clamped)}<br>
+     <strong>φ = arcsin(${fmt(clamped)}) ≈ ${angle.toFixed(4)}°</strong>`;
+  res.classList.add('show');
+  drawLinePlane(a,b,c,A,B,C);
+}
+
+/* ===== PART 3: Plane–Plane ===== */
+function calcPart3(){
+  clearError('p3_err');
+  const A=v('p3_A'), B=v('p3_B'), C=v('p3_C');
+  const A2=v('p3_A2'), B2=v('p3_B2'), C2=v('p3_C2');
+  const m1=mag(A,B,C), m2=mag(A2,B2,C2);
+  if(m1===0||m2===0){ showError('p3_err','Vectơ pháp tuyến không được bằng (0,0,0)'); return; }
+  const dp = dot(A,B,C,A2,B2,C2);
+  const cosVal = Math.abs(dp)/(m1*m2);
+  const clamped = Math.min(1, cosVal);
+  const angle = toDeg(Math.acos(clamped));
+  const res = document.getElementById('p3_result');
+  document.getElementById('p3_angle').textContent = `φ ≈ ${angle.toFixed(4)}°`;
+  document.getElementById('p3_steps').innerHTML =
+    `<strong>Bước 2 – Tích vô hướng:</strong><br>
+     n₁·n₂ = (${A})(${A2}) + (${B})(${B2}) + (${C})(${C2}) = ${fmt(dp)}<br><br>
+     <strong>Bước 3 – Độ dài:</strong><br>
+     |n₁| = ${fmt(m1)}, |n₂| = ${fmt(m2)}<br><br>
+     <strong>Bước 4 – Kết quả:</strong><br>
+     cos φ = |${fmt(dp)}| / (${fmt(m1)} × ${fmt(m2)}) = ${fmt(clamped)}<br>
+     <strong>φ = arccos(${fmt(clamped)}) ≈ ${angle.toFixed(4)}°</strong>`;
+  res.classList.add('show');
+  drawPlanes(A,B,C,A2,B2,C2);
+}
+
+/* ===== THREE.JS HELPERS ===== */
+function makeRenderer(canvasId){
+  const canvas = document.getElementById(canvasId);
+  const w = canvas.parentElement.clientWidth || 700;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(w, 260);
+  renderer.setClearColor(0x0d1442, 1);
+  return renderer;
+}
+
+function makeScene(){
+  const scene = new THREE.Scene();
+  const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambient);
+  const dir = new THREE.DirectionalLight(0xffffff, 0.6);
+  dir.position.set(5,8,5); scene.add(dir);
+  return scene;
+}
+
+function makeCamera(w){
+  const cam = new THREE.PerspectiveCamera(50, w/260, 0.1, 100);
+  cam.position.set(4, 3, 5);
+  cam.lookAt(0,0,0);
+  return cam;
+}
+
+function addAxes(scene){
+  const mat = (col) => new THREE.LineBasicMaterial({color:col});
+  const ax = [[0x888888,[1,0,0]],[0x888888,[0,1,0]],[0x888888,[0,0,1]]];
+  ax.forEach(([c,[x,y,z]])=>{
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-2*x,-2*y,-2*z), new THREE.Vector3(2*x,2*y,2*z)
+    ]);
+    scene.add(new THREE.Line(geo, mat(c)));
+  });
+}
+
+function addGrid(scene){
+  const grid = new THREE.GridHelper(6,12,0x1a2a6a,0x1a2a6a);
+  scene.add(grid);
+}
+
+function orbitControl(camera, domElement){
+  // Simple orbit via mouse/touch
+  let isDown=false, lastX=0, lastY=0, theta=Math.atan2(camera.position.x,camera.position.z), phi=Math.atan2(camera.position.y,Math.sqrt(camera.position.x**2+camera.position.z**2)), radius=Math.sqrt(camera.position.x**2+camera.position.y**2+camera.position.z**2);
+  function update(){
+    camera.position.set(
+      radius*Math.cos(phi)*Math.sin(theta),
+      radius*Math.sin(phi),
+      radius*Math.cos(phi)*Math.cos(theta)
+    );
+    camera.lookAt(0,0,0);
+  }
+  domElement.addEventListener('mousedown', e=>{ isDown=true; lastX=e.clientX; lastY=e.clientY; });
+  window.addEventListener('mouseup', ()=>isDown=false);
+  window.addEventListener('mousemove', e=>{
+    if(!isDown) return;
+    theta -= (e.clientX-lastX)*0.01; phi += (e.clientY-lastY)*0.008;
+    phi = Math.max(-1.4,Math.min(1.4,phi));
+    lastX=e.clientX; lastY=e.clientY; update();
+  });
+  domElement.addEventListener('wheel', e=>{
+    radius = Math.max(2, Math.min(14, radius + e.deltaY*0.01));
+    update();
+  });
+  // Touch
+  domElement.addEventListener('touchstart', e=>{ isDown=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; });
+  domElement.addEventListener('touchend', ()=>isDown=false);
+  domElement.addEventListener('touchmove', e=>{
+    if(!isDown) return;
+    theta -= (e.touches[0].clientX-lastX)*0.012; phi += (e.touches[0].clientY-lastY)*0.01;
+    phi = Math.max(-1.4,Math.min(1.4,phi));
+    lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; update();
+  });
+}
+
+function makeArrow(scene, dir, len, color, label=''){
+  const d = new THREE.Vector3(dir[0],dir[1],dir[2]).normalize();
+  const origin = new THREE.Vector3(0,0,0);
+  const arrow = new THREE.ArrowHelper(d, origin, len, color, 0.25, 0.12);
+  scene.add(arrow);
+}
+
+let r1,r2,r3, loops=[];
+
+function stopLoops(){ loops.forEach(cancelAnimationFrame); loops=[]; }
+
+function drawLines(a,b,c,a2,b2,c2){
+  if(r1){ r1.dispose(); }
+  const canvas = document.getElementById('canvas1');
+  const w = canvas.parentElement.clientWidth||700;
+  r1 = makeRenderer('canvas1');
+  const scene = makeScene(); addAxes(scene); addGrid(scene);
+  // Line 1 – red
+  const pts1 = [new THREE.Vector3(-3*a/mag(a,b,c),-3*b/mag(a,b,c),-3*c/mag(a,b,c)),
+                new THREE.Vector3( 3*a/mag(a,b,c), 3*b/mag(a,b,c), 3*c/mag(a,b,c))];
+  const g1 = new THREE.BufferGeometry().setFromPoints(pts1);
+  scene.add(new THREE.Line(g1, new THREE.LineBasicMaterial({color:0xe84444, linewidth:2})));
+  // Line 2 – blue
+  const pts2 = [new THREE.Vector3(-3*a2/mag(a2,b2,c2),-3*b2/mag(a2,b2,c2),-3*c2/mag(a2,b2,c2)),
+                new THREE.Vector3( 3*a2/mag(a2,b2,c2), 3*b2/mag(a2,b2,c2), 3*c2/mag(a2,b2,c2))];
+  const g2 = new THREE.BufferGeometry().setFromPoints(pts2);
+  scene.add(new THREE.Line(g2, new THREE.LineBasicMaterial({color:0x64b5f6, linewidth:2})));
+  // Arrows (VTCP)
+  makeArrow(scene,[a,b,c],1.5,0xe84444,'u1');
+  makeArrow(scene,[a2,b2,c2],1.5,0x64b5f6,'u2');
+  // Angle arc approximation
+  const dp=dot(a,b,c,a2,b2,c2); const m1=mag(a,b,c),m2=mag(a2,b2,c2);
+  const cosV=Math.min(1,Math.abs(dp)/(m1*m2)); const angle=Math.acos(cosV);
+  const arcPts=[]; const n1=new THREE.Vector3(a,b,c).normalize(), n2=new THREE.Vector3(a2,b2,c2).normalize();
+  if(dp<0) n2.negate();
+  for(let i=0;i<=24;i++){
+    const t=i/24; const s=Math.sin(t*angle),cv=Math.cos(t*angle);
+    arcPts.push(new THREE.Vector3().addScaledVector(n1,cv).addScaledVector(n2,s).multiplyScalar(0.6));
+  }
+  const arcG = new THREE.BufferGeometry().setFromPoints(arcPts);
+  scene.add(new THREE.Line(arcG, new THREE.LineBasicMaterial({color:0xe8c84a, linewidth:2})));
+  const cam = makeCamera(w);
+  orbitControl(cam, canvas);
+  const loop=()=>{ const id=requestAnimationFrame(loop); loops.push(id); r1.render(scene,cam); };
+  loop();
+}
+
+function drawLinePlane(a,b,c,A,B,C){
+  if(r2) r2.dispose();
+  const canvas=document.getElementById('canvas2');
+  const w=canvas.parentElement.clientWidth||700;
+  r2=makeRenderer('canvas2');
+  const scene=makeScene(); addAxes(scene);
+  // Plane
+  const geo=new THREE.PlaneGeometry(5,5);
+  const normal=new THREE.Vector3(A,B,C).normalize();
+  const plane=new THREE.Mesh(geo, new THREE.MeshPhongMaterial({color:0x1a237e,transparent:true,opacity:0.45,side:THREE.DoubleSide}));
+  plane.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+  scene.add(plane);
+  // Normal vector
+  makeArrow(scene,[A,B,C],1.8,0x64b5f6);
+  // Line
+  const mu=mag(a,b,c);
+  const pts=[new THREE.Vector3(-2.5*a/mu,-2.5*b/mu,-2.5*c/mu),new THREE.Vector3(2.5*a/mu,2.5*b/mu,2.5*c/mu)];
+  const g=new THREE.BufferGeometry().setFromPoints(pts);
+  scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xe84444,linewidth:2})));
+  makeArrow(scene,[a,b,c],1.6,0xe84444);
+  const cam=makeCamera(w); orbitControl(cam,canvas);
+  const loop=()=>{ const id=requestAnimationFrame(loop); loops.push(id); r2.render(scene,cam); };
+  loop();
+}
+
+function drawPlanes(A,B,C,A2,B2,C2){
+  if(r3) r3.dispose();
+  const canvas=document.getElementById('canvas3');
+  const w=canvas.parentElement.clientWidth||700;
+  r3=makeRenderer('canvas3');
+  const scene=makeScene(); addAxes(scene);
+  // Plane 1
+  const n1=new THREE.Vector3(A,B,C).normalize();
+  const p1=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshPhongMaterial({color:0xe84444,transparent:true,opacity:0.35,side:THREE.DoubleSide}));
+  p1.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n1); scene.add(p1);
+  makeArrow(scene,[A,B,C],1.8,0xe84444);
+  // Plane 2
+  const n2=new THREE.Vector3(A2,B2,C2).normalize();
+  const p2=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshPhongMaterial({color:0x64b5f6,transparent:true,opacity:0.35,side:THREE.DoubleSide}));
+  p2.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n2); scene.add(p2);
+  makeArrow(scene,[A2,B2,C2],1.8,0x64b5f6);
+  const cam=makeCamera(w); orbitControl(cam,canvas);
+  const loop=()=>{ const id=requestAnimationFrame(loop); loops.push(id); r3.render(scene,cam); };
+  loop();
+}
+
+/* Init with default values */
+window.addEventListener('load', ()=>{
+  if(window.MathJax) MathJax.typeset();
+  calcPart1();
+});
+</script>
+</body>
+</html>
